@@ -272,7 +272,7 @@ address and turn the setting on from there.
 
 :::warning
 Saving secure cookies on while you use Receipt Wrangler over HTTP locks the web app out, for you as well. You're signed
-out shortly afterwards, and nobody can log back in to the web app over HTTP until the setting is turned off again. To
+out shortly afterward, and nobody can log back in to the web app over HTTP until the setting is turned off again. To
 get back in, see [Turning secure cookies off without the web app](#turning-secure-cookies-off-without-the-web-app).
 :::
 

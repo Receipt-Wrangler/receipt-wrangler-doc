@@ -107,12 +107,13 @@ The **Type** column shows these types. The **Type** filter offers the same list.
 | **HTML to PDF** | The app turns an email's HTML body into a PDF so it can be processed, for groups that have **Process Email Body Text** turned on. | System |
 | **System Email Connectivity Check** | Someone selects **Check Email Connectivity** on a system email. | The person |
 | **Receipt Processing Settings Connectivity Check** | Someone checks the connectivity of [Receipt Processing Settings](./system-settings/02-receipt-processing-settings.md). The description holds the result or the error. | The person |
+| **Receipt Uploaded** | Someone adds a receipt through the receipt form or duplicates one. A receipt created by Quick Scan or from an email gets one too, but as the **Receipt Uploaded** step inside that task, not as a row of its own. | The person |
 | **Updated Receipt** | Someone saves changes to a receipt, adds or deletes a comment, uploads or deletes an image, or changes its status with [Bulk Status Update](./receipts/03-receipts-table.md#bulk-status-update), which adds one row per receipt. See [Receipt changes](#receipt-changes). | The person |
 | **Prompt Generated** | The app builds the AI prompt during a Quick Scan, Magic Fill or email upload. It appears as its own row and as the **Prompt Used** step inside that task. | System |
 | **API Key Deleted** | Someone deletes an [API key](./api-keys.md). The description names the key and its owner. | The person |
 
-Three more types never appear as rows of their own. They're the steps you see when you expand a task:
-**OCR Processing**, **Chat Completion** and **Receipt Uploaded**. See [Steps of a task](#steps-of-a-task).
+Two more types never appear as rows of their own. They're the steps you see when you expand a task:
+**OCR Processing** and **Chat Completion**. See [Steps of a task](#steps-of-a-task).
 
 ## Statuses
 
@@ -136,7 +137,7 @@ Quick Scan, Magic Fill and Email Upload tasks have these steps:
 | **Raw OCR Processing Details** | The text OCR read from the image, exactly as it came out. |
 | **Prompt Used:** *prompt name* | The prompt sent to the AI, named after the prompt your receipt processing settings use. |
 | **Raw Chat Completion Details** | The AI's raw response, or the error if the request failed. |
-| **Receipt Uploaded** | The receipt that was created, if processing succeeded. |
+| **Receipt Uploaded** | The receipt that was created, if processing succeeded. Quick Scan and Email Upload only: Magic Fill fills in the form and creates no receipt. |
 
 An **Email Read** task has an **Email Upload Details** section for each time the email's receipt was processed, naming
 the receipt processing settings that were used. Each one holds the steps above.

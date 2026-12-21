@@ -160,8 +160,10 @@ every entry, however old:
 
 Hidden entries also don't count toward the summary.
 
-Administrators with **Read System Tasks** (`app.system-tasks.read`) can see the same saves, unfiltered, as
-**Updated Receipt** tasks on the [System Tasks](../system-tasks.md#receipt-changes) page.
+Administrators with **Read System Tasks** (`app.system-tasks.read`) can see the same saves, unfiltered, on the
+[System Tasks](../system-tasks.md#task-types) page. Each later save is an **Updated Receipt** task. The save that
+created the receipt is a **Receipt Uploaded** task: a row of its own for a receipt added through the form or
+duplicated, or a step inside the **Quick Scan** or **Email Upload** task that created it.
 
 ## In the Mobile App
 

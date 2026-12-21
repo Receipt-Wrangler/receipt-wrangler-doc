@@ -88,7 +88,8 @@ These accounts have no password that anyone knows:
 
 * Logging in with the username and a password always fails with "Invalid credentials." The person logs in with the
   provider's **Log in with** button instead.
-* If the provider is disabled or deleted, the person can't log in at all.
+* If the provider is disabled or deleted, the person can't log in at all, unless they've also connected another
+  provider that's still enabled.
 
 To give such an account a password, click its **Set password** button (the triple asterisk), as described in
 [Password Set](#password-set). The person can then log in with either the password or the provider, and can disconnect

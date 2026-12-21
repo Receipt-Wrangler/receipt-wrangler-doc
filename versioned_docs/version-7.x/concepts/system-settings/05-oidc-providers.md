@@ -102,6 +102,11 @@ has been saved: click the provider's name or its pencil in the list, and look un
 
 Until **Server Public URL** is set, it shows an `http://localhost:8081` address, which won't work at the provider.
 
+If your provider asks for the redirect URI before it gives you a client ID and secret, type it in from the formula in
+[Before You Start](#before-you-start): your **Server Public URL**, then `/api/oidc/`, the **Name** you'll give the
+provider, then `/callback`. Once you've saved the provider, open it and check that the **Redirect URI** it shows matches
+what you registered, character for character.
+
 Click **Copy redirect URI** (the copy icon) to copy it. You see "Redirect URI copied". If your browser can't copy, for
 example because Receipt Wrangler is served over plain `http://`, you see "Could not copy the redirect URI. Select it
 and copy it manually."
@@ -169,7 +174,8 @@ Each provider names these settings differently, but you need the same things fro
 1. Create an OpenID Connect client, also called an application, of the kind that has a client secret. Providers call
    this a confidential client or a web application. It must use the authorization code flow.
 2. Add the provider's [redirect URI](#the-redirect-uri) to the client's allowed redirect URIs. Providers compare it
-   character for character, so copy it rather than typing it.
+   character for character, so copy it once the provider is saved. If you have to register it first, build it from the
+   formula in [Before You Start](#before-you-start) and check it after saving.
 3. Allow the scopes in the provider's **Scope** field. `openid` is required. `profile` and `email` supply the username,
    name and email.
 4. Copy the client ID and client secret into Receipt Wrangler.
@@ -188,9 +194,10 @@ The claims Receipt Wrangler reads from the ID token are:
 
 ### Finding the issuer URL
 
-The **Issuer URL** is the address your provider's discovery document sits under:
-`{Issuer URL}/.well-known/openid-configuration`. It must match the `issuer` value in that document exactly, including
-any slash at the end. Otherwise every sign-in fails with "The sign-in provider reported an error."
+The **Issuer URL** is the address your provider's discovery document sits under. Receipt Wrangler reads that document
+at the **Issuer URL** with any slash at the end removed, followed by `/.well-known/openid-configuration`. The
+**Issuer URL** itself must match the `issuer` value in that document exactly, including any slash at the end.
+Otherwise every sign-in fails with "The sign-in provider reported an error."
 
 | Provider | Issuer URL |
 | --- | --- |
@@ -198,7 +205,10 @@ any slash at the end. Otherwise every sign-in fails with "The sign-in provider r
 | Authentik | `https://<authentik host>/application/o/<application slug>/`, with the slash at the end |
 | Google | `https://accounts.google.com` |
 
-To check, open `{Issuer URL}/.well-known/openid-configuration` in your browser and compare its `issuer` value.
+To check, drop any `/` at the end of the **Issuer URL**, add `/.well-known/openid-configuration`, and open that
+address in your browser. For Authentik, that's
+`https://<authentik host>/application/o/<application slug>/.well-known/openid-configuration`. Compare its `issuer`
+value with what you entered.
 
 ## What Users See
 
@@ -273,8 +283,8 @@ Edit the provider, uncheck **Enabled**, and save. The list shows it as **Disable
 - Its settings, and the accounts connected to it, are kept. People can still disconnect it from their profile. Check
   **Enabled** again to bring it back.
 
-People whose account was created by this provider and has no password can't log in while it's disabled. Set a password
-for them, or enable it again.
+People whose account was created by this provider and has no password can't log in while it's disabled, unless
+they've also connected another provider that's still enabled. Set a password for them, or enable it again.
 
 ### Deleting a provider
 
@@ -289,14 +299,16 @@ Deleting a provider deletes its settings and every connection to it. The Receipt
 with their receipts and groups.
 
 :::warning
-An account that was created by the deleted provider still has no password anyone knows, so its owner can't log in.
-Set a password for them on the [Users](../users.md#password-set) page.
+An account that was created by the deleted provider still has no password anyone knows. If that was the only provider
+its owner had connected, they can't log in: set a password for them on the [Users](../users.md#password-set) page. If
+they'd also connected another provider that's still enabled, they can keep logging in with that one.
 :::
 
 Adding a provider with the same **Name** again doesn't bring the connections back. Each person has to connect it
 again from their profile. Someone whose account was created by the old provider gets "An account with that username
 already exists..." if they try **Log in with** first, because their old account still has that username. Set a
-password for them, then they log in with it and connect the provider.
+password for them, then they log in with it and connect the provider. If they have another provider connected, they
+can log in with that one instead.
 
 ## Permissions
 
