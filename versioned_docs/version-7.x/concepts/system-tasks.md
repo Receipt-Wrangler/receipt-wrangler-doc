@@ -107,7 +107,7 @@ The **Type** column shows these types. The **Type** filter offers the same list.
 | **HTML to PDF** | The app turns an email's HTML body into a PDF so it can be processed, for groups that have **Process Email Body Text** turned on. | System |
 | **System Email Connectivity Check** | Someone selects **Check Email Connectivity** on a system email. | The person |
 | **Receipt Processing Settings Connectivity Check** | Someone checks the connectivity of [Receipt Processing Settings](./system-settings/02-receipt-processing-settings.md). The description holds the result or the error. | The person |
-| **Updated Receipt** | Someone saves changes to a receipt. See [Receipt changes](#receipt-changes). | The person |
+| **Updated Receipt** | Someone saves changes to a receipt, adds or deletes a comment, uploads or deletes an image, or changes its status with [Bulk Status Update](./receipts/03-receipts-table.md#bulk-status-update), which adds one row per receipt. See [Receipt changes](#receipt-changes). | The person |
 | **Prompt Generated** | The app builds the AI prompt during a Quick Scan, Magic Fill or email upload. It appears as its own row and as the **Prompt Used** step inside that task. | System |
 | **API Key Deleted** | Someone deletes an [API key](./api-keys.md). The description names the key and its owner. | The person |
 
@@ -171,6 +171,9 @@ Select **View changes** (the open-in-new icon) to compare the receipt before and
 
 The dialog compares the full records, so bookkeeping values such as `updatedAt` show up as changed too. The summary in
 the table ignores them.
+
+To read one receipt's changes as a timeline, with who made each one and only the fields that changed, open the receipt
+and use [Receipt History](./receipts/05-receipt-history.md).
 
 ## Source files
 

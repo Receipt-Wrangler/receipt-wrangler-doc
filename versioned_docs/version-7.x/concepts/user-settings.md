@@ -1,7 +1,8 @@
 # User Settings
 
-User Settings is where you manage your own account: the name and avatar color other people see, a few preferences that
-change how the app works for you, your API keys, and deleting your account.
+User Settings is where you manage your own account: the name and avatar color other people see, the identity
+providers you can log in with, a few preferences that change how the app works for you, your API keys, and deleting
+your account.
 
 ## Opening User Settings
 
@@ -14,7 +15,7 @@ The page has three tabs. Each one needs its own permission in your application r
 
 | Tab | What it's for | To see it | To edit it |
 | --- | --- | --- | --- |
-| **User Profile** | Your display name and avatar color, and deleting your account | **Read Own Account** (`app.account.read`) | **Update Own Account** (`app.account.update`) |
+| **User Profile** | Your display name and avatar color, connected accounts, and deleting your account | **Read Own Account** (`app.account.read`) | **Update Own Account** (`app.account.update`) |
 | **User Preferences** | Quick Scan defaults, how option lists behave, and your header shortcuts | **Read User Preferences** (`app.user-preferences.read`) | **Update User Preferences** (`app.user-preferences.update`) |
 | **API Keys** | Keys that let scripts and other apps use Receipt Wrangler as you | **Read API Keys** (`app.api-keys.read`) | See [API Keys](./api-keys.md) |
 
@@ -56,6 +57,53 @@ When you save, you see "User profile successfully updated", and your new name an
 
 You can't change your own username or password in User Settings. Ask an administrator: they change both from
 **Manage Users**, as described on the [Users](./users.md) page.
+
+### Connected accounts
+
+If your server has [OIDC providers](./system-settings/05-oidc-providers.md) set up, such as Keycloak or Google, you can
+connect one to your account. Then you can log in with its **Log in with** button on the login page, as well as with your
+username and password.
+
+The **Connected accounts** section is under **User Details**, in both view and edit mode. It only appears when at least
+one provider is enabled, or your account is already connected to one.
+
+![the Connected accounts section with Keycloak connected and Authentik not connected](/img/user-settings/connected-accounts.png)
+
+Each row shows a provider's name. Under it is the email or username you use there, or **Not connected**.
+
+To connect a provider:
+
+1. Click **Connect** on the provider's row.
+2. Sign in at the provider, if you aren't already signed in there.
+3. You're sent back to **User Profile**, with the message "Account connected".
+
+![the User Profile tab with the Connect button for Keycloak highlighted](/img/user-settings/connected-accounts-connect.png)
+
+Connecting this way is safe even if your username at the provider is different: you're already signed in, so Receipt
+Wrangler knows which account the provider belongs to.
+
+To disconnect a provider, click **Disconnect** on its row. The dialog asks "Are you sure you want to disconnect
+Keycloak? You will no longer be able to sign in with it." Click the check mark (**Confirm**). You see
+"Keycloak disconnected".
+
+If your account was created the first time you signed in with a provider, it has no password. Its only provider shows
+**Required** instead of **Disconnect**, because you'd have no way left to log in. Hovering it shows "This account was
+created by this provider and has no password to sign in with. Ask an administrator to set one before disconnecting."
+Once an administrator sets a password, or you connect a second provider, you can disconnect it.
+
+![a provider marked Required on an account that has no password](/img/user-settings/connected-accounts-required.png)
+
+Connecting and disconnecting need **Update Own Account** (`app.account.update`). They only work when you're signed in
+to the app, never with an [API key](./api-keys.md).
+
+If connecting fails, you're sent back to **User Profile** with one of these messages:
+
+| Message | What it means |
+| --- | --- |
+| That identity is already connected to an account. | The account you signed in with at the provider is already connected to a Receipt Wrangler account, or your account is already connected to a different account at that provider. |
+| Could not connect that account. | Anything else, such as cancelling at the provider, or a role without **Update Own Account**. Try again, or ask your administrator. |
+
+The mobile app's profile screen has the same **Connected accounts** section.
 
 ## User Preferences
 
@@ -140,6 +188,9 @@ If the password is wrong, you see "Error deleting account." and the dialog opens
 the **X** button (**Cancel**). When the password is right, your account is deleted and you're logged out. You land on
 the login page with the message "Your account has been successfully deleted".
 
+If your account was created by signing in with an identity provider, it has no password, and the dialog asks you to
+confirm with the provider instead. See [Accounts without a password](#accounts-without-a-password).
+
 :::warning
 Deleting your account can't be undone, and it removes more than your login. It permanently deletes:
 
@@ -158,6 +209,38 @@ such a role first.
 
 Administrators can also delete other users' accounts from **Manage Users**. See
 [Delete User](./users.md#delete-user).
+
+### Accounts without a password
+
+An account created the first time someone signed in with an [OIDC provider](./system-settings/05-oidc-providers.md)
+has no password to type. Instead, you confirm by signing in at one of your
+[connected accounts](#connected-accounts) again.
+
+1. Click **Delete Account**. The dialog says "Your account has no password of its own. To confirm the deletion, sign in
+   again with one of your connected accounts."
+2. Click **Confirm with** and the provider's name, such as **Confirm with Keycloak**.
+3. Sign in at the provider. Receipt Wrangler asks the provider for a fresh sign-in, so it may ask for your password
+   even if you're already signed in there.
+4. You're sent back to Receipt Wrangler, which deletes your account and logs you out. You land on the login page with
+   the message "Your account has been successfully deleted".
+
+![the Delete Account dialog with a Confirm with Keycloak button](/img/user-settings/connected-delete-account-dialog.png)
+
+To back out, click the **X** button (**Cancel**) in the dialog. Nothing is deleted until you've signed in at the
+provider.
+
+If the confirmation fails, you're sent back to **User Profile** with one of these messages, and nothing is deleted:
+
+| Message | What it means |
+| --- | --- |
+| You signed in with a different account than the one connected here. | You signed in at the provider as someone else. Sign out there and try again with the right account. |
+| Your provider didn't ask you to sign in again. Sign out of it and try again. | The provider reused an earlier sign-in instead of a fresh one. |
+| That provider is no longer connected to your account. | The connection was removed after you opened the page, for example in another tab. |
+| Your account can't be deleted this way. | Your account has a password, so it confirms with the password instead. |
+| Could not confirm the account deletion. Please try again. | Anything else, such as cancelling at the provider or the provider being disabled. |
+
+Once an administrator sets a password for your account, the dialog asks for that password instead. The mobile app
+confirms the same way.
 
 ## API Keys
 

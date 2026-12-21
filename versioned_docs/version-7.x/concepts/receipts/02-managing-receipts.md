@@ -48,6 +48,9 @@ glance. It doesn't appear while you are adding a new receipt.
 | **Updated at** | When the receipt was last changed. |
 | **Resolved at** | When the receipt was resolved. Only shown when the receipt has a resolved date. |
 
+To see every change made to the receipt, who made it and what each field was before, click **Receipt history** (the
+clock icon), the last button in the form's header. See [Receipt History](./05-receipt-history.md).
+
 Each time you save the receipt form, the save is recorded as an **Updated Receipt** task. You can see what changed,
 with the receipt's values before and after the save, on the [System Tasks](../system-tasks.md) page.
 
@@ -357,8 +360,8 @@ the form.
 Duplicating makes a new receipt from an existing one, which saves retyping a receipt that repeats, such as a weekly
 grocery run. You can duplicate a receipt from two places:
 
-* **The receipts table:** click the **Duplicate** button in the receipt's row, in the **Actions** column of the
-  [receipts table](./03-receipts-table.md).
+* **The receipts table:** open the **More actions** menu (three dots) in the receipt's row, in the **Actions** column
+  of the [receipts table](./03-receipts-table.md#the-actions-column), and choose **Duplicate**.
 * **The receipt form:** while viewing a receipt, click the **Duplicate** button in the form's header, after the
   **Edit** button. The button is only shown in view mode.
 
@@ -389,5 +392,5 @@ The copy's **Added by** is you, and its **Added at** is the time you made the co
 different, such as the date or amount.
 
 To duplicate receipts, your group role needs the **Duplicate Receipts** permission (`group.receipts.duplicate`). See the
-[Permissions Reference](../roles/04-permissions-reference.md). Without it, the table doesn't show the **Duplicate**
-button and the form's **Duplicate** button is disabled.
+[Permissions Reference](../roles/04-permissions-reference.md). Without it, the table's **More actions** menu doesn't
+offer **Duplicate** and the form's **Duplicate** button is disabled.

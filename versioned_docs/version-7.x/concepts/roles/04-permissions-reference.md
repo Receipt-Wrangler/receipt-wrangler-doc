@@ -86,6 +86,10 @@ These belong to **application** roles and govern what a person can do across the
 | Update API Keys | `app.api-keys.update` | Edit your own API keys. |
 | Delete API Keys | `app.api-keys.delete` | Revoke your own API keys. |
 | Delete Any API Key | `app.api-keys.delete-any` | Revoke API keys belonging to other users. |
+| Create OIDC Providers | `app.oidc-providers.create` | Register a new OpenID Connect identity provider users can sign in with. See [OIDC Providers](../system-settings/05-oidc-providers.md). |
+| Read OIDC Providers | `app.oidc-providers.read` | View configured OpenID Connect identity providers. Client secrets are never returned. |
+| Update OIDC Providers | `app.oidc-providers.update` | Edit a configured OpenID Connect identity provider, including its provisioning and account-linking behavior. |
+| Delete OIDC Providers | `app.oidc-providers.delete` | Remove an OpenID Connect identity provider. Accounts linked to it lose the ability to sign in with it. |
 
 ### Access Control
 
@@ -172,6 +176,7 @@ These belong to **group** roles and govern what a member can do **inside a singl
 | Duplicate Receipts | `group.receipts.duplicate` | Create a copy of an existing receipt. |
 | Magic Fill Receipts | `group.receipts.magic-fill` | Run AI-powered data extraction on a receipt image to pre-fill fields. |
 | Quick Scan Receipts | `group.receipts.quick-scan` | Use the Quick Scan flow to rapidly capture and create receipts. |
+| Read Receipt History | `group.receipts.history.read` | View the change history of receipts in this group. Also requires Read Receipts. See [Receipt History](../receipts/05-receipt-history.md). |
 | Create Comments | `group.comments.create` | Add comments to receipts. |
 | Delete Comments | `group.comments.delete` | Remove comments. |
 

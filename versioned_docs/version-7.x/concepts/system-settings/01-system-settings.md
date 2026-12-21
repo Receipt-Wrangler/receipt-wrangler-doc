@@ -90,6 +90,82 @@ A new **Task Concurrency** or queue **Priority** only takes effect once the task
 change to either, the page shows the warning "Please restart the task server for the changes to take effect." Click
 **Restart Task Server** to apply the change; the warning goes away once the restart finishes.
 
+## Time Zone
+
+The **Time Zone** section decides which calendar day a moment in time falls on. 9:00 PM on September 30 in New York is
+already October 1 in London, so the same moment can belong to a different day, and even a different month, depending on
+the time zone. This setting picks the time zone Receipt Wrangler counts in, and with it what "today" and "this month"
+mean.
+
+![The Time Zone section of System Settings, set to UTC](/img/system-settings/time-zone-section.png)
+
+| Field         | What it does                                                    |
+|---------------|-----------------------------------------------------------------|
+| **Time zone** | The time zone Receipt Wrangler uses for days, months and times. |
+
+- The value is an IANA time zone name, such as `America/New_York` or `Europe/Berlin`. The default is `UTC`.
+- A new value takes effect as soon as you save, without a restart. Your own browser switches to it straight away, and
+  everyone else's switches the next time they open Receipt Wrangler.
+
+### Changing the time zone
+
+1. Open **System Settings** and click the pencil icon.
+2. In **Time Zone**, click the **X** at the end of the **Time zone** field to clear the current zone.
+3. Type part of the zone's name, such as `new_york` or `berlin`, and pick it from the list. Names use underscores
+   instead of spaces.
+4. Click **Save**.
+
+![The Time zone field in edit mode, with new typed in and the matching zones listed below it](/img/system-settings/time-zone-options.png)
+
+You can only pick a zone from the list. It starts with `UTC`, followed by every zone your browser knows.
+
+![The System Settings form in edit mode, with the Time zone field highlighted between the task queue cards and the Currency Format section](/img/system-settings/time-zone-location.png)
+
+### What follows the time zone
+
+- **When a receipt was added or resolved.** The web app shows **Added At** and **Resolved Date** in this time zone,
+  and a filter on either one matches whole days in this time zone. The same goes for the **Added At** and
+  **Resolved Date** columns of an [export](../receipts/03-receipts-table.md#exporting-receipts).
+- **System task times.** **Started At** and **Ended At** on the [System Tasks](../system-tasks.md) page, and the
+  filters on them.
+- **Today and this month.** The receipts table's [month stepper](../receipts/03-receipts-table.md#filtering-by-month),
+  [Within current month](../receipts/03-receipts-table.md#within-current-month), the date a new receipt starts with,
+  and report presets such as **This month** and **Last month** all count from today's date in this time zone. So do
+  dashboard widgets that use these filters.
+- **Reports.** The dates a report's period covers, how **Added At** and **Resolved Date** are grouped into days and
+  months, `{{generatedAt}}`, and the time on the "Generated" line at the bottom of a report. When a report's
+  **Date field** is **Added At** or **Resolved Date**, the hint under it names the time zone, for example
+  "Resolves to … on Added At (America/New_York)". See [Report Builder](../reporting/02-report-builder.md#parameters).
+- **Prompts.** `@currentYear` is the current year in this time zone. See [Prompts](./03-prompts.md).
+
+### What doesn't follow the time zone
+
+A receipt's **Date** (**Receipt Date** in the table and filters) and the values of **Date**
+[custom fields](../custom-fields/01-overview.md) are calendar days, not moments in time. Receipt Wrangler stores the
+day you pick, and shows and filters it as that day whatever this setting says. Changing the time zone never moves a
+receipt to a different date.
+
+### An example
+
+A receipt is added at 9:00 PM on September 30 in New York. In UTC, that's 1:00 AM on October 1.
+
+- With **Time zone** set to `UTC`, a **Last month** report on **Added At**, run in October, leaves the receipt out. In
+  UTC it was added in October.
+- With **Time zone** set to `America/New_York`, the same report includes it, because it was added on September 30.
+
+If the report's **Date field** is **Receipt Date** instead, the time zone makes no difference. The receipt's date is
+whatever day was entered on it.
+
+Set **Time zone** to where you and your groups are, so that a receipt added late in the evening counts on the day it was
+added.
+
+### The mobile app
+
+The mobile app doesn't use this setting yet. It shows times, such as when a receipt was added, in the phone's own time
+zone, and its month filter starts from the phone's own today. If the phone is in a different time zone from this
+setting, something that happened late in the evening can show on a different day in the mobile app than in the web app.
+Which receipts a filter matches is still decided by Receipt Wrangler using this setting.
+
 ## Currency Format
 
 ### Previews
@@ -155,6 +231,142 @@ check both fields before you save.
 
 MCP connectors have their own sign-in lifetime, [Connector sign-in lasts](#connector-sign-in-lasts), in the MCP Server
 section. The **Session** setting doesn't affect it.
+
+Whether the web app's sign-in cookies are sent only over HTTPS is set separately, under [Cookies](#cookies).
+
+## Cookies
+
+The web app keeps people signed in with browser cookies. The **Cookies** section decides whether those cookies are
+marked secure, so that browsers only send them over HTTPS.
+
+![The Cookies section of System Settings, with Use secure cookies (HTTPS only) unchecked](/img/system-settings/cookies-section.png)
+
+| Field                               | What it does                                                        |
+|-------------------------------------|---------------------------------------------------------------------|
+| **Use secure cookies (HTTPS only)** | Marks every cookie Receipt Wrangler sets as secure. Off by default. |
+
+- **Turn it on** if people reach Receipt Wrangler at an `https://` address, including when a reverse proxy in front of
+  it handles HTTPS. Browsers then never send the sign-in cookies over an unencrypted connection.
+- **Leave it off** if anyone reaches Receipt Wrangler over plain `http://`, such as a home-network name or a bare IP
+  address like `http://192.168.1.50`. Browsers refuse secure cookies over HTTP, so nobody using that address could
+  log in.
+
+A new value takes effect as soon as you save, without a restart. People who are already signed in switch over the next
+time their session renews.
+
+![The System Settings form in edit mode, with the Use secure cookies (HTTPS only) checkbox highlighted between the Session and Server sections](/img/system-settings/cookies-location.png)
+
+### The HTTP warning
+
+If you check **Use secure cookies (HTTPS only)** on a page that was opened over `http://`, a warning appears under the
+box:
+
+> This page was loaded over HTTP. If you save with secure cookies on, browsers will drop the login cookies on HTTP
+> connections: you will be signed out, and nobody reaching Receipt Wrangler over HTTP will be able to log back in until
+> it is turned off again.
+
+![The Cookies section in edit mode, with the box checked and the HTTP warning below it](/img/system-settings/cookies-http-warning.png)
+
+The warning doesn't stop you from saving. If you see it, uncheck the box, or open Receipt Wrangler at its `https://`
+address and turn the setting on from there.
+
+:::warning
+Saving secure cookies on while you use Receipt Wrangler over HTTP locks the web app out, for you as well. You're signed
+out shortly afterwards, and nobody can log back in to the web app over HTTP until the setting is turned off again. To
+get back in, see [Turning secure cookies off without the web app](#turning-secure-cookies-off-without-the-web-app).
+:::
+
+### The mobile app
+
+The mobile app doesn't use cookies to stay signed in, so signing in to it with a username and password works whatever
+this setting says. Signing in with an [OIDC provider](./05-oidc-providers.md) goes through a browser and does use a
+cookie, on a phone as well, so over HTTP that fails too.
+
+### Turning secure cookies off without the web app
+
+If secure cookies are on and you can't log in to the web app, turn the setting off through Receipt Wrangler's API.
+
+You need one of these:
+
+- an [API key](../api-keys.md) whose **Scope** is **Read/Write**, or
+- the username and password of an account that can sign in with a password.
+
+The account (or the API key's owner) needs **Read System Settings** (`app.system-settings.read`) and **Update System
+Settings** (`app.system-settings.update`). See the [permissions reference](../roles/04-permissions-reference.md).
+
+System settings are saved as a whole. The command below reads the current settings, changes only `secureCookies`, and
+sends them back, so nothing else changes. It needs `curl` and `jq`. Set `HOST` to the address you open Receipt
+Wrangler at, and `AUTH` to your API key:
+
+```bash
+HOST=http://192.168.1.50:8080
+AUTH='<your API key>'
+
+curl -s -H "Authorization: $AUTH" "$HOST/api/systemSettings" \
+  | jq '.secureCookies = false' \
+  | curl -s -X PUT -H "Authorization: $AUTH" -H 'Content-Type: application/json' -d @- "$HOST/api/systemSettings"
+```
+
+If you don't have an API key, sign in through the API first and use the token it returns instead. Replace the username
+and password with your own, then run the command above:
+
+```bash
+HOST=http://192.168.1.50:8080
+AUTH="Bearer $(curl -s -X POST "$HOST/api/login/?tokensInBody=true" \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"admin","password":"your-password"}' | jq -r .jwt)"
+```
+
+When it works, the command prints the saved settings with `"secureCookies":false`. Log in to the web app again.
+
+## Server
+
+The **Server** section holds the address people use to reach Receipt Wrangler. Sign-in through
+[OIDC providers](./05-oidc-providers.md) depends on it.
+
+![The Server section of System Settings, with Server Public URL set to https://receipts.example.com](/img/system-settings/server-section.png)
+
+| Field                 | What it does                                                                          |
+|-----------------------|---------------------------------------------------------------------------------------|
+| **Server Public URL** | The address people's browsers and phones reach Receipt Wrangler at. Blank by default. |
+
+Enter the origin only: the scheme and the host name, plus the port if there is one. The hint under the field reads
+"Origin only, e.g. https://receipts.example.com". The address must:
+
+- start with `http://` or `https://` and include a host name.
+- not contain a username or password, as in `https://name:password@receipts.example.com`.
+
+An address that breaks these rules turns the field red, and the settings aren't saved. If you add a path, such as
+`/api`, Receipt Wrangler ignores it.
+
+Don't use `localhost`: identity providers send people's browsers back to this address, and on anyone else's computer or
+phone, `localhost` points to that device.
+
+![The System Settings form in edit mode, with the Server Public URL field highlighted below the Cookies section](/img/system-settings/server-location.png)
+
+### Redirect URIs
+
+Each OIDC provider's redirect URI is built from this address:
+
+```
+{Server Public URL}/api/oidc/{name}/callback
+```
+
+`{name}` is the provider's name. For example, with `https://receipts.example.com` and a provider named `keycloak`, the
+redirect URI is `https://receipts.example.com/api/oidc/keycloak/callback`. The provider's form shows its redirect URI,
+ready to copy into your identity provider. See [The redirect URI](./05-oidc-providers.md#the-redirect-uri).
+
+- You can leave **Server Public URL** blank until you set up OIDC. You can't enable a provider while it's blank, and you
+  can't clear it while a provider is enabled.
+- If you change it, every provider's redirect URI changes too. Register the new redirect URI with each identity
+  provider, or signing in through it fails.
+
+### Why it's separate from the MCP Public URL
+
+The [MCP Server](#mcp-server) section has its own [Public URL](#public-url). In most installs the two hold the same
+address, but they're kept apart on purpose. Connected MCP clients are signed in against **Public URL**, so changing it
+makes every connected client sign in again. Because **Server Public URL** is a separate setting, you can change it, for
+example while you set up OIDC, without disconnecting anyone's MCP clients.
 
 ## Temporary Files
 
