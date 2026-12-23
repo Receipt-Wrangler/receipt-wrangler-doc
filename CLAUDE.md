@@ -55,7 +55,7 @@ npm run deploy      # Deploys to GitHub Pages (requires GIT_USER or USE_SSH)
 - **Development**: Contribution guidelines and development setup
 
 ### Tech Stack
-- **Framework**: Docusaurus 3.7.0
+- **Framework**: Docusaurus 3.10.2
 - **UI Libraries**: React 18.3, framer-motion for animations
 - **Documentation**: MDX support for enhanced markdown
 - **API Docs**: Redocusaurus for OpenAPI specification rendering
