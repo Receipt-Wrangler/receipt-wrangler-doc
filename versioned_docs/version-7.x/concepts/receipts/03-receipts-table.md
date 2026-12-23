@@ -57,6 +57,7 @@ From left to right:
 | **Configure Columns** | Chooses and orders the table's columns. See [Configuring Columns](#configuring-columns). | Always. |
 | **Poll email(s)** | Asks Receipt Wrangler to check the group's email inbox for new receipts now, instead of waiting for the next scheduled check. | You hold **Poll Inbound Email** (`group.email.poll`), the group has [email integration](../groups/04-managing-groups.md#enable-email-integration) turned on, and AI receipt processing is set up. |
 | **Bulk Status Update** | Changes the status of the selected receipts. See [Bulk Status Update](#bulk-status-update). | At least one receipt is selected and you hold **Update Receipts** (`group.receipts.update`). |
+| **Delete Selected Receipts** | Deletes the selected receipts. See [Delete Selected Receipts](#delete-selected-receipts). | At least one receipt is selected and you hold **Delete Receipts** (`group.receipts.delete`) in the group of at least one of them. |
 
 While receipts are selected, the menu also shows how many, for example **3 selected**, above the selection actions.
 
@@ -87,14 +88,27 @@ Two more kinds of column are available but hidden until you turn them on in [Con
 
 ### The Actions column
 
-The last column, **Actions**, is shown when you hold **Update Receipts** (`group.receipts.update`) in the group. Each
-row has:
+The last column, **Actions**, has up to three buttons on each row:
 
-* **Edit** (pencil): opens the receipt's edit form.
-* **Duplicate**: asks you to confirm, then makes a copy of the receipt. Needs **Duplicate Receipts**
-  (`group.receipts.duplicate`). See [Duplicating Receipts](./02-managing-receipts.md#duplicating-receipts).
-* **Delete** (red bin): asks "Are you sure you would like to delete the receipt ...? This action is irreversible.",
-  then deletes it. Needs **Delete Receipts** (`group.receipts.delete`).
+* **Edit** (pencil): opens the receipt's edit form. Needs **Update Receipts** (`group.receipts.update`).
+* **Preview** (eye): opens the receipt in a panel beside the table. Everyone who can see the table has it. See
+  [Previewing a Receipt](#previewing-a-receipt).
+* **More actions** (three dots): opens a menu with the actions below. It's only shown when you can use at least one of
+  them.
+  * **Duplicate**: asks you to confirm, then makes a copy of the receipt. Needs **Duplicate Receipts**
+    (`group.receipts.duplicate`). See [Duplicating Receipts](./02-managing-receipts.md#duplicating-receipts).
+  * **Delete**: asks "Are you sure you would like to delete the receipt ...? This action is irreversible.", then
+    deletes it. Needs **Delete Receipts** (`group.receipts.delete`).
+
+![three rows of the table with the Edit, Preview and More actions buttons, Preview highlighted](/img/receipts/table/row-actions.png)
+
+![a row's More actions menu with Duplicate and Delete](/img/receipts/table/row-actions-menu.png)
+
+Each button checks your permissions in the receipt's own group, so on the [All group](#the-all-group) a row can show
+different buttons from the row above it.
+
+When the table is too wide for the page, for example while the preview panel is open, it scrolls sideways and the
+**Actions** column stays pinned to the right.
 
 ### Sorting
 
@@ -106,6 +120,75 @@ custom field keeps the receipts that have no value for it.
 
 The bottom of the table shows how many receipts match, for example "1 – 50 of 60". Use **Items per page** to show 5,
 15, 25, 50 (the default) or 100 receipts, and the arrows to move between pages or jump to the first or last page.
+
+## Previewing a Receipt
+
+The preview panel shows a receipt's details beside the table, so you can check receipts one after another without
+leaving the list.
+
+Click **Preview** (the eye icon) in a receipt's row. The panel opens on the right and the row is highlighted. When
+there's room, the table moves over to make space for the panel. In a narrow window, the panel covers part of the table
+instead.
+
+![the receipts table with the preview panel open on the right, showing a Summit Warehouse Club receipt](/img/receipts/table/preview-panel.png)
+
+From top to bottom, the panel shows:
+
+| Part | What it shows |
+| --- | --- |
+| Header | **Receipt preview** and the receipt's place on the page, for example **· 3 of 11**, then **Previous receipt** and **Next receipt** (the up and down arrows) and **Close**. |
+| Title | The status, the receipt date, the name, the amount and who paid. |
+| Jump links | One for each of the sections below that has something in it, for example **2 people**, **3 items** and **2 comments**. Click one to scroll to that section. |
+| **Images** | The first three images. Click one to open it full screen. If there are more, **+N more** opens the receipt. With none, it reads "No images attached." |
+| Details | **Categories** and **Tags** ("None" if there aren't any), **Added At** with who added the receipt, **Resolved Date** when it has one, and every custom field on the receipt. An empty custom field shows "—". |
+| **Shares** | Who owes what. See [Shares in the panel](#shares-in-the-panel). |
+| **Items** | The first five items, each with how it's charged: "Split 2 ways", "Charged to Sam Rivera" or "Not charged to anyone". **Show all N items** lists the rest. The section is left out when the receipt has no items. |
+| **Comments** | The latest three comments, oldest first, with who wrote them and when. **Show N earlier comments** shows the rest. With none, it reads "No comments yet." |
+| Footer | **Open Receipt**, which opens the receipt's page, and **Edit**, which opens its edit form. **Edit** is only shown if you hold **Update Receipts** (`group.receipts.update`) in the receipt's group. |
+
+If the receipt's group hides images, comments, categories or tags in its
+[Group Receipt Settings](../groups/05-group-receipt-settings.md#settings), the panel leaves those out too.
+
+### Shares in the panel
+
+![the Shares section of the panel, with Sam Rivera expanded to show a part of the groceries and the coffee beans](/img/receipts/table/preview-panel-shares.png)
+
+Each person with a share gets a row with their total, how many shares they have, what part of the receipt's amount
+they make up (for example "2 shares · 49.64% of total"), and the status of their shares: **Open**, **Resolved** or
+**Draft**, or "1 of 2 resolved" when the shares differ. Click a person to see the shares behind their total. A share
+split from an item shows its part of it, for example "1/2 of $160.00". A receipt without shares reads "Not split."
+
+The line next to the **Shares** heading sums up what's owed:
+
+* "$106.42 still owed to Alex Morgan" adds up the **Open** shares of everyone except the person who paid;
+* "All resolved" when every share is **Resolved**;
+* "Nothing owed to Alex Morgan" when nothing is owed, but not every share is resolved, for example because the only
+  open share belongs to the person who paid, or a share is still a **Draft**.
+
+See [How shares work](./02-managing-receipts.md#how-shares-work).
+
+### Moving between receipts
+
+* **Previous receipt** and **Next receipt** step through the receipts on the current page, in the table's order. They
+  stop at the first and last receipt on the page; the panel doesn't move on to another page.
+* Clicking **Preview** on another row switches the panel to that receipt.
+* Images load a moment after you stop on a receipt, so stepping quickly through the list doesn't wait for them.
+
+### Opening an image
+
+Click an image in the panel to open it in the full-screen viewer, titled with the receipt's name. Press **Esc** or
+click **Close** (the **X**) to go back to the panel.
+
+![the full-screen image viewer opened from the preview panel](/img/receipts/table/preview-image-fullscreen.png)
+
+### Closing the panel
+
+Click **Close** (the **X**), press **Esc**, or click the row's **Preview** button again. The panel also closes by itself
+when its receipt leaves the page, for example when you delete it, change the filters so it no longer matches, or go to
+another page.
+
+If a [Bulk Status Update](#bulk-status-update) changes the receipt you're previewing, the panel updates to show its new
+status.
 
 ## Filtering Receipts
 
@@ -119,7 +202,7 @@ or the **X** (**Cancel**) to close the dialog without changing anything. Applyin
 
 | Field | Operations |
 | --- | --- |
-| **Receipt Date** | Greater than, Less than, Between, Within current month |
+| **Receipt Date** | Equals, Greater than, Less than, Between, Within current month |
 | **Name** | Contains, Equals |
 | **Paid by** | Contains (paid by any of the people you pick) |
 | **Group** (All group only) | Contains (in any of the groups you pick) |
@@ -127,8 +210,8 @@ or the **X** (**Cancel**) to close the dialog without changing anything. Applyin
 | **Categories** | Contains (has any of the categories you pick) |
 | **Tags** | Contains (has any of the tags you pick) |
 | **Status** | Contains (has any of the statuses you pick: Open, Needs Attention, Resolved, Draft, Declined) |
-| **Resolved Date** | Greater than, Less than, Between, Within current month |
-| **Added At** | Greater than, Less than, Between, Within current month |
+| **Resolved Date** | Equals, Greater than, Less than, Between, Within current month |
+| **Added At** | Equals, Greater than, Less than, Between, Within current month |
 
 When you enter a value, the **Operation** fills in by itself: **Contains** for Name and the list fields, **Equals**
 for Amount. Change it if you want a different comparison. For the date fields, pick the operation you want after
@@ -148,6 +231,62 @@ field you're using) and won't apply the filter until you fix it.
 **Within current month** needs no value. The dialog shows the range it covers, from the first of the current month to
 the end of today, and the range moves with the calendar: next month, the same filter shows next month's receipts.
 
+### Custom fields
+
+You can also filter on the values of [custom fields](../custom-fields/01-overview.md). If your application role has
+**Read Custom Fields** (`app.custom-fields.read`), the dialog has two sections: the fields above, under
+**Receipt Fields**, and a **Custom Fields** section below them.
+
+1. Click **Add Custom Field** (the **+** next to the **Custom Fields** heading).
+
+   ![the Custom Fields section of the Filter Receipts dialog with the Add Custom Field button highlighted](/img/receipts/table/custom-field-filter-add-button.png)
+
+2. In the **Add Custom Field Filters** panel, check each field you want to filter on. Type in
+   **Filter custom fields** to search by name, or click a type (**Text**, **Date**, **Select**, **Currency** or
+   **Yes/No**) to list only fields of that type. **Clear all** unchecks every field.
+
+   ![the Add Custom Field Filters panel with Payment method, Reimbursable and Tip checked](/img/receipts/table/custom-field-picker.png)
+
+3. Click outside the panel or press **Esc** to close it. Each checked field is now a row, labelled with its name and
+   type, for example **Payment method · Select**.
+4. Fill in each row the same way as the rows above: a value, and an **Operation**.
+5. Click the check mark (**Apply filter**).
+
+![the Custom Fields section with Payment method, Reimbursable and Tip rows filled in](/img/receipts/table/custom-field-filter-rows.png)
+
+| Type | Value | Operations |
+| --- | --- | --- |
+| Text | Text you type, up to 255 characters | Contains, Equals |
+| Select | One or more of the field's options | Contains (has any of the options you pick) |
+| Currency | An amount | Equals, Greater than, Less than, Between |
+| Date | A date | Equals, Greater than, Less than, Between, Within current month |
+| Yes/No | **Yes** or **No** | Equals |
+
+The rows work like the ones above them: a receipt has to match every row in both sections, a row without a value is
+ignored, and **Between** and **Within current month** behave as described above. A few things are specific to custom
+fields:
+
+* A receipt that has no value for a field never matches a row for that field, whatever the operation. Filtering
+  **Reimbursable** for **No** finds receipts where the field is set to No, not receipts that don't have the field.
+* To remove a row, click the **X** at its end, or uncheck the field in the panel.
+* The section's subtitle shows how many custom fields you can add while it has no rows, and the badge next to the **+**
+  shows how many rows it has.
+* The footer of the dialog counts the filters you've filled in, in both sections, for example **3 filters applied**.
+* If there are no custom fields yet, the panel says **No custom fields yet**. If your application role has
+  **Create Custom Fields** (`app.custom-fields.create`), click **Create Custom Field** to make one without leaving the
+  dialog. It's added as a row as soon as you save it.
+* **Manage Custom Fields**, at the bottom of the panel, closes the dialog and opens the
+  [Custom Fields](../custom-fields/02-custom-field-table.md) page.
+* If a custom field is deleted, a filter on it matches nothing. The table removes such a filter the next time you open
+  it, so it can't leave the table empty without you knowing why.
+
+Custom field filters are only in this dialog. The filters of dashboard widgets don't have a **Custom Fields** section.
+
+Without **Read Custom Fields**, there's no **Custom Fields** section. Because the table's filters belong to the browser
+(see [What the Table Remembers](#what-the-table-remembers)), you might sign in where someone else set custom field
+filters. The table then leaves them out for you: they don't filter your receipts and get no chips. They aren't
+removed, so they still apply when that person signs in again.
+
 ### Applied filters
 
 Each applied filter appears as a chip below the page title, describing the condition in words, for example
@@ -155,6 +294,11 @@ Each applied filter appears as a chip below the page title, describing the condi
 **Status contains Open, Needs Attention**. The badge on the funnel icon shows how many there are.
 
 ![three applied-filter chips below the page title](/img/receipts/table/filter-chips.png)
+
+Custom field filters get chips too, named after the field, for example **Payment method contains Credit card**,
+**Reimbursable equals Yes** or **Tip greater than $5.00**.
+
+![custom field filter chips below the page title, above the two receipts that match them](/img/receipts/table/custom-field-filter-chips.png)
 
 * To remove one filter, click the **x** on its chip. The table goes back to the first page.
 * To remove them all, click **Reset filter** in the toolbar. This also sets the date field picker back to
@@ -215,12 +359,12 @@ Click the check mark (**Save column configuration**) to apply your changes, or t
 (**Reset column configuration**) puts the built-in columns back in their default order and hides the Comment and
 custom field columns; click the check mark to keep the result.
 
-The **Actions** column isn't in the list. It's always last, and depends on your permissions.
+The **Actions** column isn't in the list. It's always last, and its buttons depend on your permissions.
 
 ## Selecting Receipts
 
-Each row has a checkbox. The checkbox in the header selects every receipt on the current page. Changing page clears
-the selection.
+Each row has a checkbox. The checkbox in the header selects every receipt on the current page. Changing page, sorting
+or changing the filters clears the selection, so a bulk action only ever applies to receipts you can see.
 
 ![three receipts selected, with the Start Queue button and the Selected Receipt summary showing](/img/receipts/table/selected-receipts.png)
 
@@ -229,6 +373,7 @@ Selecting receipts unlocks:
 * the [Selected Receipt summary](#selected-receipt-summary), which appears above the table as soon as one receipt
   is selected;
 * **Bulk Status Update** in the **More actions** menu (see [below](#bulk-status-update));
+* **Delete Selected Receipts** in the **More actions** menu (see [Delete Selected Receipts](#delete-selected-receipts));
 * **Start Queue**, once more than one receipt is selected. It offers **View Mode**, and **Edit Mode** if you hold
   **Update Receipts** (`group.receipts.update`), then opens the receipts one by one in the order you selected them.
   See [Receipt Queue](./04-receipt-queue.md).
@@ -263,6 +408,45 @@ Because items and shares are never set back to Open, moving a receipt from Resol
 shares as they are. Edit the receipt to reopen them (see [Shares](./02-managing-receipts.md#shares)).
 
 If you enter a comment, it's added to every selected receipt as a comment from you.
+
+## Delete Selected Receipts
+
+Delete Selected Receipts deletes every selected receipt at once.
+
+1. Select the receipts.
+2. Open **More actions** and choose **Delete Selected Receipts**.
+
+   ![the More actions menu with 3 selected and Delete Selected Receipts highlighted](/img/receipts/table/bulk-delete-menu.png)
+
+3. The **Delete Receipts** dialog asks, for example, "Are you sure you would like to delete 3 selected receipts? This
+   action is irreversible." Click the check mark to delete them, or the **X** to cancel.
+
+   ![the Delete Receipts confirmation dialog](/img/receipts/table/bulk-delete-confirm.png)
+
+When every receipt is deleted, a message says how many, for example "3 receipts successfully deleted". Either way, the
+selection is cleared and the table reloads. Deleted receipts can't be restored.
+
+The menu item appears when you hold **Delete Receipts** (`group.receipts.delete`) in the group of at least one
+selected receipt. You can only select receipts on the current page, so you can delete at most one page of receipts
+at a time.
+
+### When some receipts can't be deleted
+
+Each receipt is checked on its own, in the group it belongs to. On the [All group](#the-all-group), a selection can mix
+receipts you may delete with ones you may not. Receipt Wrangler deletes the receipts it can and leaves the others.
+
+When that happens, a **Some receipts could not be deleted** dialog says how many were deleted, for example "Deleted 2
+of 3 receipts.", and lists each receipt that wasn't, by name, with the reason:
+
+* "You do not have permission to delete this receipt": you don't hold **Delete Receipts** in that receipt's group, or
+  the receipt no longer exists, for example because someone else deleted it first.
+* "Error deleting receipt": something went wrong while deleting that receipt. Try again, and ask an administrator to
+  check the logs if it keeps happening.
+
+![the Some receipts could not be deleted dialog naming one receipt that wasn't deleted](/img/receipts/table/bulk-delete-result.png)
+
+Click **Close** (the **X**) to close the dialog. The receipts that were deleted are gone from the table, and the ones
+that weren't stay where they were.
 
 ## Selected Receipt Summary
 
@@ -361,7 +545,7 @@ back later:
 
 * the page you're on and the number of items per page;
 * the sort order;
-* your filters, including the month stepper and the date field it's set to;
+* your filters, including custom field filters, the month stepper and the date field it's set to;
 * your column configuration;
 * on the All group, which group's summary settings you picked.
 
@@ -378,13 +562,13 @@ roles allow.
 
 | To... | You need | Legacy Viewer | Legacy Editor and Legacy Owner |
 | --- | --- | --- | --- |
-| See the table, filter, sort, export, and see both summaries | **Read Receipts** (`group.receipts.read`) | Yes | Yes |
+| See the table, filter, sort, export, preview receipts, and see both summaries | **Read Receipts** (`group.receipts.read`) | Yes | Yes |
 | Use **Add Receipt** | **Create Receipts** (`group.receipts.create`) | No | Yes |
-| See the **Actions** column, use **Bulk Status Update**, and start a queue in **Edit Mode** | **Update Receipts** (`group.receipts.update`) | No | Yes |
+| Use **Edit** in the **Actions** column, use **Bulk Status Update**, and start a queue in **Edit Mode** | **Update Receipts** (`group.receipts.update`) | No | Yes |
 | Duplicate a receipt | **Duplicate Receipts** (`group.receipts.duplicate`) | No | Yes |
-| Delete a receipt | **Delete Receipts** (`group.receipts.delete`) | No | Yes |
+| Delete a receipt, and use **Delete Selected Receipts** | **Delete Receipts** (`group.receipts.delete`) | No | Yes |
 | Use **Quick Scan** | **Quick Scan Receipts** (`group.receipts.quick-scan`) | No | Yes |
 | Use **Poll email(s)** | **Poll Inbound Email** (`group.email.poll`) | Yes | Yes |
 
-Custom field columns also need **Read Custom Fields** (`app.custom-fields.read`), which the built-in **Legacy User**
-application role includes. Turning on the Receipt Summary needs **Update Group** (`group.update`).
+Custom field columns and custom field filters also need **Read Custom Fields** (`app.custom-fields.read`), which the
+built-in **Legacy User** application role includes. Turning on the Receipt Summary needs **Update Group** (`group.update`).

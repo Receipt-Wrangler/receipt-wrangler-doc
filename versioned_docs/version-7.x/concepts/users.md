@@ -78,6 +78,23 @@ This will open the following dialog, where the user's password can be set.
 
 Password to set for the user.
 
+## Accounts Created by an OIDC Provider
+
+When someone signs in with an [OIDC provider](./system-settings/05-oidc-providers.md) for the first time, and the
+provider has **Create accounts for new users** turned on, Receipt Wrangler creates an account for them. It appears in
+the users table like any other account. The table doesn't mark which accounts came from a provider.
+
+These accounts have no password that anyone knows:
+
+* Logging in with the username and a password always fails with "Invalid credentials." The person logs in with the
+  provider's **Log in with** button instead.
+* If the provider is disabled or deleted, the person can't log in at all, unless they've also connected another
+  provider that's still enabled.
+
+To give such an account a password, click its **Set password** button (the triple asterisk), as described in
+[Password Set](#password-set). The person can then log in with either the password or the provider, and can disconnect
+the provider from their profile. This is also how you get someone back in after their provider was deleted.
+
 ## Delete User
 
 To delete a user, click on the delete icon. This will open a dialog to confirm the deletion of the user.
