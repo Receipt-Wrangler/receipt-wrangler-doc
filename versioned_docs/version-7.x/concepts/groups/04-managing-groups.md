@@ -128,9 +128,10 @@ With it checked:
 
 ### Require Signed Sender (DKIM)
 
-When this is checked, an email is only read if it carries a valid DKIM signature from the sender's domain. This proves
-the email really came from that domain, and that the sender address was not forged. It was added in v7.3.0 and is checked
-by default, including for groups that existed before the upgrade.
+When this is checked, an email is only read if it carries a valid DKIM signature from the sender's domain. This shows
+that the sender's domain signed the email. It does not show which mailbox on that domain sent it, so another mailbox on
+that domain can pass this check with a different sender address. It was added in v7.3.0 and is checked by default,
+including for groups that existed before the upgrade.
 
 A rejected email shows as a failed **Email Read** on the [System Tasks](../system-tasks.md) page, with the reason. It also
 shows as a failed activity in the group's [Activity](./02-managing-dashboards.md#activity) widget.
