@@ -10,7 +10,6 @@ through some of the important technologies.
 This project uses:
 
 - Go for API
-- Python for Imap client
 - mariadb/mysql/postgresql/sqlite for database
 - GORM as the ORM (currently no migration tracking. Any needed data backpops/fixes are done after deployment via
   endpoint)

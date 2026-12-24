@@ -8,12 +8,7 @@ This section details some tips on common development tasks/setup.
 source /receipt-wrangler-api/dev/switch-to-sqlite.sh
 ```
 to set the environment variables up to use sqlite.  
-2\. If easyocr is not working, run 
-```bash
-source /app/receipt-wrangler-api/wranglervenv/bin/activate
-```
-to activate wranglervenv which includes easyocr.  
-3\. To generate a client for desktop, please run the following command from the root of the API repository:
+2\. To generate a client for desktop, please run the following command from the root of the API repository:
 ```bash
 npx @openapitools/openapi-generator-cli generate -i swagger.yml -g typescript-angular -o /app/receipt-wrangler-desktop/src/open-api
 ```

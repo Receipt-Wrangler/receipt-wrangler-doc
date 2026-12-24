@@ -53,7 +53,6 @@ Then you can use the obtained IP address to SSH into the container. To learn how
 
 * Native debian/debian derivative environment (highly recommended), WSL works on windows as well
 * Go https://go.dev/doc/install
-* Python 3.8+ https://www.python.org/downloads/
 
 #### Setup
 

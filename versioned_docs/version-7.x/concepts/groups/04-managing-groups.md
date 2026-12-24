@@ -126,6 +126,27 @@ With it checked:
   added to the new receipt's images. This shows as an **HTML to PDF** task on the [System Tasks](../system-tasks.md)
   page.
 
+### Require Signed Sender (DKIM)
+
+When this is checked, an email is only read if it carries a valid DKIM signature from the sender's domain. This proves
+the email really came from that domain, and that the sender address was not forged. It was added in v7.3.0 and is checked
+by default, including for groups that existed before the upgrade.
+
+A rejected email shows as a failed **Email Read** on the [System Tasks](../system-tasks.md) page, with the reason. It also
+shows as a failed activity in the group's [Activity](./02-managing-dashboards.md#activity) widget.
+
+Uncheck it if receipts you expect are being rejected. This can happen when:
+
+* the sender's mail is not signed, such as mail from some self-hosted servers and mailing lists;
+* the system email is an Exchange or Office 365 mailbox. These can change an email when it is read, which breaks its
+  signature.
+
+:::warning
+
+With this unchecked, the sender address can be forged, so an [Email Whitelist](#email-whitelist) is easier to get around.
+
+:::
+
 ### Email to Read Receipts From field
 
 The "Email to Read Receipts From" field must match a username from the email settings configured in the last step, this
